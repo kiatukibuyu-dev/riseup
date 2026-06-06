@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RISE UP — Elevate Your Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://checkout.flutterwave.com/v3.js"></script>
+<style>
+:root {
+  --gold: #D4A017;
+  --gold-light: #F5CC5A;
+  --gold-dark: #A07810;
+  --gold-pale: #FDF3D0;
+  --black: #0A0A0A;
+  --black-soft: #111111;
+  --black-card: #181818;
+  --black-mid: #222222;
+  --text-muted: #888;
+  --text-light: #ccc;
+  --iron: #B0B0B0;
+  --bronze: #CD7F32;
+  --silver: #C0C0C0;
+  --platnum: #E5E4E2;
+  --diamond: #B9F2FF;
+  --challenger: #FFD700;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: #eee;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* ─── GOLD TEXTURE BG ─── */
+.gold-bg {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(212,160,23,0.04) 0px,
+    rgba(212,160,23,0.04) 1px,
+    transparent 1px,
+    transparent 20px
+  );
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 68px;
+  background: rgba(10,10,10,0.95);
+  border-bottom: 1px solid rgba(212,160,23,0.3);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 26px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 3px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a {
+  color: var(--iron);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #000 !important;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-weight: 700 !important;
+}
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,160,23,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(212,160,23,0.15);
+  border: 1px solid rgba(212,160,23,0.4);
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease both;
+}
+
+#hero h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 900;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #fff 0%, var(--gold-light) 40%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 4px;
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+
+#hero p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 2.5vw, 26px);
+  color: var(--text-light);
+  max-width: 640px;
+  margin: 20px auto 40px;
+  font-style: italic;
+  line-height: 1.7;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.8s 0.45s ease both;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  color: #000;
+  border: none;
+  padding: 14px 36px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212,160,23,0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(212,160,23,0.5);
+  padding: 14px 36px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover {
+  background: rgba(212,160,23,0.1);
+  border-color: var(--gold);
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 90px 40px; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: 560px;
+}
+
+.divider {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 20px 0 40px;
+}
+
+/* ─── TRIAL BANNER ─── */
+.trial-banner {
+  background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(212,160,23,0.05));
+  border: 1px solid rgba(212,160,23,0.4);
+  border-radius: 8px;
+  padding: 20px 32px;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+  font-size: 17px;
+  color: var(--gold-light);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.trial-banner strong { color: #fff; font-size: 20px; }
+
+/* ─── PACKAGES ─── */
+#pricing { background: var(--black-soft); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.plan-card {
+  background: var(--black-card);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 8px;
+  padding: 36px 28px;
+  position: relative;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.plan-card:hover, .plan-card.featured {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 16px 48px rgba(212,160,23,0.2);
+}
+.plan-card.featured {
+  border-color: var(--gold);
+}
+.featured-badge {
+  position: absolute;
+  top: -1px; right: 24px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 0 0 6px 6px;
+}
+.plan-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 16px;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.plan-price {
+  font-size: 52px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.plan-price sup { font-size: 22px; vertical-align: top; margin-top: 8px; color: var(--gold); }
+.plan-price span { font-size: 16px; color: var(--text-muted); font-weight: 400; }
+.plan-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 10px 0 24px;
+  font-size: 16px;
+}
+
+.plan-features { list-style: none; margin-bottom: 28px; }
+.plan-features li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: var(--text-light);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.plan-features li::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* ─── PAYMENT MODAL ─── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--black-card);
+  border: 1px solid rgba(212,160,23,0.4);
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 480px;
+  width: 90%;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+}
+.modal h2 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 22px;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+.modal p { color: var(--text-muted); margin-bottom: 24px; font-size: 15px; }
+
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.form-group input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,160,23,0.25);
+  border-radius: 4px;
+  padding: 11px 14px;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus { border-color: var(--gold); }
+
+.payment-note {
+  background: rgba(212,160,23,0.08);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.trial-note {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.trial-note strong { color: var(--gold-light); }
+
+/* ─── STORIES READER ─── */
+#stories { background: var(--black); }
+
+.story-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.story-tab {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,160,23,0.2);
+  color: var(--iron);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.story-tab.active, .story-tab:hover {
+  background: rgba(212,160,23,0.15);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.story-card {
+  background: var(--black-card);
+  border: 1px solid rgba(212,160,23,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212,160,23,0.5);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+}
+.story-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #1a1400, #2a1f00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.story-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.8));
+}
+.story-emoji { position: relative; z-index: 1; }
+.story-body { padding: 20px; }
+.story-cat {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.story-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.story-preview {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.story-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.story-points {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.story-read { font-size: 12px; color: var(--text-muted); }
+
+/* ─── STORY READER MODAL ─── */
+.reader-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 3000;
+  overflow-y: auto;
+}
+.reader-modal.active { display: block; }
+.reader-inner {
+  max-width: 720px;
+  margin: 60px auto;
+  background: var(--black-card);
+  border: 1px solid rgba(212,160,23,0.3);
+  border-radius: 12px;
+  padding: 50px;
+  position: relative;
+}
+.reader-close {
+  position: absolute;
+  top: 20px; right: 24px;
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 28px;
+  cursor: pointer;
+}
+.reader-cat {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.reader-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(22px, 4vw, 36px);
+  color: #fff;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.reader-meta {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(212,160,23,0.15);
+}
+.reader-content {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.9;
+  color: #ddd;
+}
+.reader-content p { margin-bottom: 20px; }
+.reader-content .quote {
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  color: var(--gold-light);
+  font-style: italic;
+  margin: 30px 0;
+}
+
+.voice-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0;
+  padding: 16px 20px;
+  background: rgba(212,160,23,0.07);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 6px;
+}
+.voice-btn {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border: none;
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.voice-label { color: var(--gold-light); font-size: 14px; font-weight: 600; }
+.voice-speed {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid rgba(212,160,23,0.3);
+  color: var(--gold);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.points-award {
+  background: linear-gradient(135deg, rgba(212,160,23,0.2), rgba(212,160,23,0.05));
+  border: 1px solid rgba(212,160,23,0.4);
+  border-radius: 6px;
+  padding: 16px 20px;
+  text-align: center;
+  margin-top: 30px;
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* ─── RANK SYSTEM ─── */
+#ranks { background: var(--black-soft); }
+
+.ranks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto 50px;
+}
+.rank-card {
+  background: var(--black-card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 24px 16px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.3s;
+}
+.rank-card:hover { transform: translateY(-4px); }
+.rank-card.active-rank { border-color: var(--gold); box-shadow: 0 0 20px rgba(212,160,23,0.3); }
+.rank-icon { font-size: 36px; margin-bottom: 10px; }
+.rank-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.rank-pts { font-size: 12px; color: var(--text-muted); }
+
+/* USER PROGRESS */
+.user-progress {
+  background: var(--black-card);
+  border: 1px solid rgba(212,160,23,0.3);
+  border-radius: 10px;
+  padding: 28px 32px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.user-rank-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rank-label { font-size: 13px; color: var(--text-muted); letter-spacing: 1px; }
+.rank-value {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 20px;
+  color: var(--gold-light);
+}
+.pts-display {
+  text-align: right;
+}
+.pts-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.pts-label { font-size: 12px; color: var(--text-muted); letter-spacing: 2px; }
+
+.progress-bar-wrap {
+  background: rgba(255,255,255,0.06);
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  border-radius: 5px;
+  transition: width 1s ease;
+}
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ─── MOTIVATIONAL QUOTES ─── */
+#motivation { background: var(--black); padding: 80px 40px; }
+
+.quotes-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.quote-card {
+  background: var(--black-card);
+  border-radius: 8px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  border-left: 3px solid var(--gold);
+  transition: transform 0.2s;
+}
+.quote-card:hover { transform: translateY(-3px); }
+.quote-card::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 100px;
+  color: rgba(212,160,23,0.1);
+  position: absolute;
+  top: -10px; left: 16px;
+  line-height: 1;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: #ddd;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 14px;
+}
+.quote-author {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ─── MOTIVATIONAL IMAGES ─── */
+.motiv-imgs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+}
+.motiv-img-card {
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  position: relative;
+  cursor: pointer;
+  background: var(--black-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  border: 1px solid rgba(212,160,23,0.15);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.motiv-img-card:hover { transform: scale(1.03); border-color: var(--gold); }
+.motiv-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.motiv-img-card:hover .motiv-img-overlay { opacity: 1; }
+.motiv-img-overlay span {
+  font-size: 12px;
+  color: var(--gold-light);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ─── AI CHATBOT ─── */
+#chatbot { background: var(--black-soft); }
+
+.chatbot-container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--black-card);
+  border: 1px solid rgba(212,160,23,0.3);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.chatbot-header {
+  background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(212,160,23,0.05));
+  border-bottom: 1px solid rgba(212,160,23,0.2);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chatbot-avatar {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.chatbot-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 15px;
+  color: var(--gold-light);
+}
+.chatbot-status { font-size: 12px; color: #4CAF50; }
+
+.chatbot-messages {
+  height: 380px;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.msg {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  animation: fadeUp 0.3s ease;
+}
+.msg-ai {
+  background: rgba(212,160,23,0.1);
+  border: 1px solid rgba(212,160,23,0.2);
+  color: #ddd;
+  align-self: flex-start;
+  border-radius: 0 8px 8px 8px;
+}
+.msg-user {
+  background: rgba(255,255,255,0.07);
+  color: #eee;
+  align-self: flex-end;
+  border-radius: 8px 0 8px 8px;
+}
+.msg-name {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.msg-ai .msg-name { color: var(--gold); }
+.msg-user .msg-name { color: var(--text-muted); text-align: right; }
+
+.typing-indicator { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
+.dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: bounce 1.2s infinite; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+.chatbot-input-wrap {
+  border-top: 1px solid rgba(212,160,23,0.15);
+  padding: 16px;
+  display: flex;
+  gap: 10px;
+}
+.chatbot-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 6px;
+  padding: 11px 16px;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  outline: none;
+}
+.chatbot-input:focus { border-color: var(--gold); }
+.chatbot-send {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border: none;
+  color: #000;
+  padding: 11px 20px;
+  border-radius: 6px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.chatbot-send:hover { transform: scale(1.03); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black-soft);
+  border-top: 1px solid rgba(212,160,23,0.2);
+  padding: 50px 40px 30px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 28px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+.footer-links a { color: var(--text-muted); font-size: 13px; text-decoration: none; letter-spacing: 1px; }
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: 12px; color: #444; }
+
+/* ─── NOTIFICATION TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background: var(--black-card);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 16px 22px;
+  color: var(--gold-light);
+  font-weight: 600;
+  font-size: 15px;
+  z-index: 9999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s ease;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ─── PAYWALL GATE ─── */
+.paywall-gate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 4000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+.paywall-gate.active { display: flex; }
+.paywall-box {
+  background: var(--black-card);
+  border: 1px solid rgba(212,160,23,0.5);
+  border-radius: 14px;
+  padding: 48px 40px;
+  max-width: 500px;
+  width: 92%;
+  text-align: center;
+}
+.paywall-icon { font-size: 52px; margin-bottom: 16px; }
+.paywall-box h2 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 24px;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+.paywall-box p { color: var(--text-muted); font-size: 16px; line-height: 1.6; margin-bottom: 28px; }
+.paywall-plans { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 24px; }
+.pw-plan {
+  background: rgba(212,160,23,0.07);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 8px;
+  padding: 14px 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pw-plan:hover, .pw-plan.selected {
+  border-color: var(--gold);
+  background: rgba(212,160,23,0.18);
+}
+.pw-plan-name { font-size: 13px; font-weight: 700; color: var(--gold-light); letter-spacing: 1px; margin-bottom: 4px; }
+.pw-plan-price { font-size: 20px; font-weight: 700; color: #fff; }
+.pw-plan-price span { font-size: 11px; color: var(--text-muted); }
+.trial-chip {
+  display: inline-block;
+  background: rgba(76,175,80,0.15);
+  border: 1px solid rgba(76,175,80,0.4);
+  color: #81C784;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.paywall-form { text-align: left; }
+.paywall-form .form-group { margin-bottom: 14px; }
+.already-member { margin-top: 14px; font-size: 13px; color: var(--text-muted); }
+.already-member a { color: var(--gold); cursor: pointer; text-decoration: none; }
+
+/* ─── TRIAL COUNTDOWN ─── */
+.trial-bar {
+  position: fixed;
+  top: 68px; left: 0; right: 0;
+  background: linear-gradient(135deg, rgba(212,160,23,0.25), rgba(212,160,23,0.1));
+  border-bottom: 1px solid rgba(212,160,23,0.3);
+  padding: 8px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--gold-light);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  z-index: 999;
+  display: none;
+}
+.trial-bar.active { display: block; }
+.trial-bar a { color: #fff; text-decoration: underline; cursor: pointer; margin-left: 8px; }
+
+/* ─── LOCK OVERLAY ON STORY CARDS ─── */
+.story-lock {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.story-card { position: relative; }
+.story-card.locked:hover .story-lock { opacity: 1; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  section { padding: 60px 20px; }
+  .reader-inner { margin: 20px; padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TRIAL BAR -->
+<div class="trial-bar" id="trialBar">
+  ⏳ Free trial: <span id="trialDaysLeft"></span> days remaining.
+  <a onclick="openPaywall()">Subscribe now to keep access →</a>
+</div>
+
+<!-- PAYWALL GATE -->
+<div class="paywall-gate" id="paywallGate">
+  <div class="paywall-box">
+    <div class="paywall-icon">✦</div>
+    <h2>Join RISE UP</h2>
+    <p>Choose your plan and start your <strong style="color:var(--gold-light)">5-day free trial</strong>. Full access to every story, AI voice, ranks and your personal guide — no charge until day 6.</p>
+    <div class="trial-chip">✓ 5 DAYS FREE — CANCEL ANYTIME</div>
+
+    <div class="paywall-plans">
+      <div class="pw-plan" id="pw-seeker" onclick="selectPWPlan('Seeker',45,this)">
+        <div class="pw-plan-name">Seeker</div>
+        <div class="pw-plan-price">$45<span>/mo</span></div>
+      </div>
+      <div class="pw-plan selected" id="pw-warrior" onclick="selectPWPlan('Warrior',90,this)">
+        <div class="pw-plan-name">⭐ Warrior</div>
+        <div class="pw-plan-price">$90<span>/mo</span></div>
+      </div>
+      <div class="pw-plan" id="pw-champion" onclick="selectPWPlan('Champion',180,this)">
+        <div class="pw-plan-name">Champion</div>
+        <div class="pw-plan-price">$180<span>/mo</span></div>
+      </div>
+    </div>
+
+    <div class="paywall-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="pwName" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="pwEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="pwPhone" placeholder="+254 700 000 000">
+      </div>
+    </div>
+
+    <button class="btn-gold" style="width:100%;padding:14px;margin-top:6px;font-size:16px;" onclick="startCheckout()">
+      Start Free Trial — Pay After 5 Days ✦
+    </button>
+    <div class="already-member">Already a member? <a onclick="restoreAccess()">Restore access</a></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#hero">RISE UP</a>
+  <div class="nav-links">
+    <a href="#stories">Stories</a>
+    <a href="#pricing">Packages</a>
+    <a href="#ranks">Ranks</a>
+    <a href="#motivation">Motivation</a>
+    <a href="#chatbot">AI Guide</a>
+    <a href="#pricing" class="nav-cta">Start Free Trial</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="gold-bg">
+  <div class="hero-glow"></div>
+  <span class="hero-badge">✦ Elevate Your Mind Every Day ✦</span>
+  <h1>RISE UP</h1>
+  <p>Hundreds of original, soul-stirring stories crafted to ignite your potential, rewrite your mindset, and push you beyond what you thought possible.</p>
+  <div class="hero-buttons">
+    <a href="#pricing" class="btn-gold">Start 5-Day Free Trial</a>
+    <a href="#stories" class="btn-outline">Browse Stories</a>
+  </div>
+</section>
+
+<!-- TRIAL BANNER -->
+<div style="padding: 0 40px;">
+  <div class="trial-banner">
+    ⚡ <strong>5 DAYS FREE</strong> — Full access to all stories, AI voice, chatbot & rank system. No credit card required to start.
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div style="text-align: center; margin-bottom: 50px;">
+    <span class="section-label">Choose Your Path</span>
+    <h2 class="section-title">Your Package</h2>
+    <p class="section-sub" style="margin: 0 auto;">Every package unlocks the full storytelling experience. Scale up as you rise.</p>
+    <div class="divider" style="margin: 20px auto;"></div>
+  </div>
+
+  <div class="pricing-grid">
+    <!-- Seeker -->
+    <div class="plan-card" onclick="openPayment('Seeker', 45)">
+      <div class="plan-name">Seeker</div>
+      <div class="plan-price"><sup>$</sup>45<span>/month</span></div>
+      <div class="plan-desc">Begin the journey inward.</div>
+      <ul class="plan-features">
+        <li>100+ original stories</li>
+        <li>AI voice narration</li>
+        <li>Motivational quotes & images</li>
+        <li>Rank progression system</li>
+        <li>AI chatbot guide</li>
+        <li>5-day free trial</li>
+      </ul>
+      <button class="btn-outline" style="width: 100%;" onclick="openPayment('Seeker', 45)">Get Started</button>
+    </div>
+
+    <!-- Warrior (featured) -->
+    <div class="plan-card featured" onclick="openPayment('Warrior', 90)">
+      <div class="featured-badge">Most Popular</div>
+      <div class="plan-name">Warrior</div>
+      <div class="plan-price"><sup>$</sup>90<span>/month</span></div>
+      <div class="plan-desc">Forge your unbreakable spirit.</div>
+      <ul class="plan-features">
+        <li>300+ exclusive stories</li>
+        <li>Priority AI voice + speed control</li>
+        <li>Curated motivational gallery</li>
+        <li>Double XP points on stories</li>
+        <li>Advanced AI chatbot</li>
+        <li>Weekly new story drops</li>
+        <li>5-day free trial</li>
+      </ul>
+      <button class="btn-gold" style="width: 100%;" onclick="openPayment('Warrior', 90)">Get Started</button>
+    </div>
+
+    <!-- Champion -->
+    <div class="plan-card" onclick="openPayment('Champion', 180)">
+      <div class="plan-name">Champion</div>
+      <div class="plan-price"><sup>$</sup>180<span>/month</span></div>
+      <div class="plan-desc">Lead. Inspire. Conquer all.</div>
+      <ul class="plan-features">
+        <li>Unlimited stories (600+)</li>
+        <li>Ultra-HD AI voice narration</li>
+        <li>Full motivation library</li>
+        <li>Triple XP & exclusive ranks</li>
+        <li>Personal AI coaching chatbot</li>
+        <li>Daily new story + audio</li>
+        <li>Offline reading access</li>
+        <li>5-day free trial</li>
+      </ul>
+      <button class="btn-outline" style="width: 100%;" onclick="openPayment('Champion', 180)">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section id="stories">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <span class="section-label">The Library</span>
+    <h2 class="section-title">Stories to Ignite Your Soul</h2>
+    <div class="divider"></div>
+
+    <div class="story-tabs">
+      <button class="story-tab active" onclick="filterStories('all', this)">All Stories</button>
+      <button class="story-tab" onclick="filterStories('resilience', this)">Resilience</button>
+      <button class="story-tab" onclick="filterStories('success', this)">Success</button>
+      <button class="story-tab" onclick="filterStories('purpose', this)">Purpose</button>
+      <button class="story-tab" onclick="filterStories('courage', this)">Courage</button>
+      <button class="story-tab" onclick="filterStories('faith', this)">Faith</button>
+      <button class="story-tab" onclick="filterStories('love', this)">Love</button>
+    </div>
+
+    <div class="stories-grid" id="storiesGrid"></div>
+  </div>
+</section>
+
+<!-- STORY READER MODAL -->
+<div class="reader-modal" id="readerModal">
+  <div class="reader-inner">
+    <button class="reader-close" onclick="closeReader()">✕</button>
+    <div class="reader-cat" id="rCat"></div>
+    <h2 class="reader-title" id="rTitle"></h2>
+    <div class="reader-meta" id="rMeta"></div>
+
+    <div class="voice-controls">
+      <button class="voice-btn" onclick="toggleVoice()">
+        <span id="voiceIcon">▶</span> <span id="voiceLabel">Listen Now</span>
+      </button>
+      <span class="voice-label">🎙 AI Voice Narration</span>
+      <select class="voice-speed" onchange="changeSpeed(this.value)" id="speedSelect">
+        <option value="0.8">Slow</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.3">Fast</option>
+        <option value="1.6">Very Fast</option>
+      </select>
+    </div>
+
+    <div class="reader-content" id="rContent"></div>
+
+    <div class="points-award" id="pointsAward" style="display:none;">
+      ✦ +<span id="earnedPts">0</span> XP EARNED — You are rising! ✦
+    </div>
+  </div>
+</div>
+
+<!-- RANKS -->
+<section id="ranks">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 50px;">
+      <span class="section-label">The Ascension Path</span>
+      <h2 class="section-title">Your Rank</h2>
+      <p class="section-sub" style="margin: 0 auto;">Read stories, earn XP, and climb through seven legendary divisions.</p>
+      <div class="divider" style="margin: 20px auto;"></div>
+    </div>
+
+    <div class="ranks-grid" id="ranksGrid"></div>
+
+    <div class="user-progress">
+      <div class="progress-header">
+        <div class="user-rank-badge">
+          <span id="currentRankIcon" style="font-size: 40px;">🪨</span>
+          <div>
+            <div class="rank-label">CURRENT RANK</div>
+            <div class="rank-value" id="currentRankName">Iron</div>
+          </div>
+        </div>
+        <div class="pts-display">
+          <div class="pts-num" id="userPts">0</div>
+          <div class="pts-label">TOTAL XP</div>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="xpBar" style="width: 0%;"></div>
+      </div>
+      <div class="progress-labels">
+        <span id="rankMin">0 XP</span>
+        <span id="rankNext" style="color: var(--gold);">Next: Bronze → 200 XP</span>
+        <span id="rankMax">200 XP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTIVATION -->
+<section id="motivation">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <span class="section-label">Daily Fuel</span>
+    <h2 class="section-title">Words That Move Mountains</h2>
+    <div class="divider"></div>
+
+    <div class="quotes-scroll" id="quotesGrid"></div>
+
+    <h3 style="font-family:'Cinzel Decorative',serif; font-size: 22px; color: var(--gold-light); margin: 60px 0 28px; text-align: center;">Motivational Gallery</h3>
+    <div class="motiv-imgs" id="motivImgs"></div>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<section id="chatbot">
+  <div style="max-width: 760px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <span class="section-label">AI Companion</span>
+      <h2 class="section-title">Your Personal Rise Guide</h2>
+      <p class="section-sub" style="margin: 0 auto;">Ask anything about your journey, mindset, motivation, or the stories you've read.</p>
+      <div class="divider" style="margin: 20px auto;"></div>
+    </div>
+
+    <div class="chatbot-container">
+      <div class="chatbot-header">
+        <div class="chatbot-avatar">✦</div>
+        <div>
+          <div class="chatbot-name">RISE Guide</div>
+          <div class="chatbot-status">● Online and ready</div>
+        </div>
+      </div>
+
+      <div class="chatbot-messages" id="chatMessages">
+        <div class="msg msg-ai">
+          <div class="msg-name">RISE GUIDE</div>
+          Welcome, Champion-in-the-making. I'm your personal AI companion on this journey of elevation. Ask me about the stories, your mindset, how to push through setbacks, or anything on your heart. I'm here to help you <em>rise</em>. 🌟
+        </div>
+      </div>
+
+      <div class="chatbot-input-wrap">
+        <input class="chatbot-input" id="chatInput" placeholder="Ask your guide anything…" onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chatbot-send" onclick="sendChat()">Send ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RISE UP</div>
+  <div class="footer-tagline">"Every story you read is a step closer to the champion within."</div>
+  <div class="footer-links">
+    <a href="#stories">Stories</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#ranks">Ranks</a>
+    <a href="#motivation">Motivation</a>
+    <a href="#chatbot">AI Guide</a>
+  </div>
+  <div class="footer-copy">© 2025 RISE UP. All rights reserved. | Payments processed to account 5173 3520 0319 8509</div>
+</footer>
+
+<script>
+/* ─── DATA ─── */
+const RANKS = [
+  { name: 'Iron', icon: '🪨', color: '#999', min: 0, max: 200 },
+  { name: 'Bronze', icon: '🥉', color: '#CD7F32', min: 200, max: 600 },
+  { name: 'Silver', icon: '🥈', color: '#C0C0C0', min: 600, max: 1200 },
+  { name: 'Gold', icon: '🥇', color: '#FFD700', min: 1200, max: 2200 },
+  { name: 'Platinum', icon: '💎', color: '#E5E4E2', min: 2200, max: 3800 },
+  { name: 'Diamond', icon: '🔷', color: '#B9F2FF', min: 3800, max: 6000 },
+  { name: 'Challenger', icon: '👑', color: '#FFD700', min: 6000, max: 10000 }
+];
+
+const STORIES = [
+  { id:1, cat:'resilience', title:'The Valley Before the Mountain', emoji:'⛰️', preview:'She had fallen seven times and stood up eight. They told her the climb was too steep, but no one had told the mountain.', pts:25, mins:'8 min',
+    content:`<p>She had fallen seven times and stood up eight. They told her the climb was too steep — that the summit was reserved for those born in thinner air, those whose lungs were accustomed to altitude. But no one had told the mountain.</p><p>Her name was Amara, and she was nineteen years old when the world first tried to bury her. The scholarship fell through. The apartment was lost. The internship that was supposed to be her launchpad evaporated in a single email with no subject line and three words: <em>"We regret to inform."</em></p><div class="quote">"The valley is not your grave. It is your training ground. Every champion has slept there."</div><p>She sat with that silence for three days. Then, on the fourth morning, she did something small. She opened a notebook. Not to write a plan or a five-year goal. She just wrote one sentence: <em>I am still here.</em></p><p>That sentence became her anchor. Over the months that followed, she found work in a bakery at 4 AM, attended night classes, and read every book she could carry. She did not have momentum — she manufactured it, gram by gram.</p><p>Two years later, Amara stood in front of a room of two hundred people. Not because she'd been handed anything. But because she'd learned something the valley teaches those willing to listen: the fall is never final. Only the choice to stay down is final.</p><p>She looked out at the audience and said, softly: "The mountain is not your enemy. It's your invitation. Rise up."</p>` },
+
+  { id:2, cat:'success', title:'The Extra Hour', emoji:'⏱️', preview:'Marcus woke up at 5 AM not because the world demanded it, but because his future self had written him a letter.', pts:30, mins:'6 min',
+    content:`<p>Marcus woke up at 5 AM not because the world demanded it, but because his future self had written him a letter. Not literally. But in the quiet of his mind, in the space between sleep and waking, he heard a voice that sounded exactly like him — older, calmer, proud — saying: <em>"Use the hour before the world wakes up. That hour belongs to you."</em></p><p>So he did. Every morning. One extra hour.</p><p>In the first month, he used it to read. In the second, to write. By the sixth month, he had written enough to submit to three publishers. By the end of the year, one of them said yes.</p><div class="quote">"Success is not a lightning bolt. It is a slow, daily accumulation of choices made in the hours others waste."</div><p>People asked Marcus his secret. He laughed — because to him, there was no secret. Just discipline wrapped in a decision made before the sunrise. One hour. Every day. Compounded over time.</p><p>"Time is the great equalizer," he told his nephew once. "Rich or poor, we all get twenty-four hours. The question is: what do you do with yours before anyone else is even awake?"</p><p>His nephew set his alarm that night for 5 AM. Marcus smiled. The torch had been passed.</p>` },
+
+  { id:3, cat:'purpose', title:'The Gift You Were Born With', emoji:'🎁', preview:'Nobody told Zara she was born to paint. But her hands always knew before her mind did.', pts:20, mins:'5 min',
+    content:`<p>Nobody told Zara she was born to paint. But her hands always knew before her mind did. As a child, she drew on walls, receipts, the backs of her school shoes. As a teenager, she hid her sketchbooks under her bed like contraband, embarrassed by the intensity of her longing.</p><p>"Art doesn't pay the bills," her uncle said. A reasonable man. A practical man. A man who had never felt the electric certainty of doing exactly what your soul was made for.</p><div class="quote">"Your gift is not decoration. It is direction. It is the universe whispering: this is why you arrived."</div><p>Zara studied accounting for two years. She was competent. She was miserable. There's a particular sadness that comes from being good at the wrong thing.</p><p>On her twenty-first birthday, she bought one canvas with her last forty dollars and painted through the night. By morning, something had shifted. She couldn't explain it. It felt like remembering her own name.</p><p>She didn't quit overnight. She built slowly, stubbornly. Paintings sold for twenty dollars, then fifty, then thousands. Galleries called. Not because she was lucky. Because she showed up, again and again, to the thing she was born to do.</p><p>The gift is not something you find. It's something you <em>return to</em>. And when you do — everything else makes sense.</p>` },
+
+  { id:4, cat:'courage', title:'The Room of No', emoji:'🚪', preview:'Every great story of triumph is lined wall-to-wall with rejection. Learn to decorate with it.', pts:35, mins:'7 min',
+    content:`<p>Jordan kept a wall. Not metaphorically — literally. An entire wall in his apartment covered with rejection letters. Printed, dated, pinned. Forty-seven of them by the time his forty-eighth submission landed a book deal.</p><p>People who visited his home were unsettled by the wall. "How do you look at that every day?" they asked. Jordan would smile. "The same way an athlete looks at their losses," he'd say. "With respect. They made me."</p><div class="quote">"Courage is not the absence of fear. It is submitting anyway. Applying anyway. Showing up anyway."</div><p>The world does not reward those who wait for permission. It rewards those who act without it. Jordan had learned this in his twenties when a mentor told him: "The people who change industries are the ones who were too naive, too stubborn, or too passionate to accept 'no' as a verdict."</p><p>Rejection is not a dead end. It is a detour. It is the universe rerouting you toward something more precise, more powerful, more <em>you</em> than what you originally imagined.</p><p>Jordan's book sold three hundred thousand copies. In the dedication, he wrote: "To every room that said 'no.' You built the hall that led me here."</p>` },
+
+  { id:5, cat:'faith', title:'The Seed in Winter', emoji:'🌱', preview:'In the frozen ground, nothing appears to be happening. But the seed is not sleeping. It is becoming.', pts:20, mins:'5 min',
+    content:`<p>In the frozen ground, nothing appears to be happening. The field is bare. The sky is grey. A passerby would say: nothing is alive here. But the seed is not sleeping. It is <em>becoming</em>.</p><p>There are seasons in every life that look like winter — cold, still, seemingly dead. The prayer that feels unanswered. The dream that's been waiting longer than seems fair. The silence where you expected thunder.</p><div class="quote">"Faith is not certainty. It is the decision to trust the process even when you cannot see the progress."</div><p>Sarah prayed for her family every morning for three years. She didn't see results. She saw struggles, delays, and setbacks. She questioned. She wrestled. She sometimes cried herself to sleep.</p><p>But she did not stop. Because somewhere, in the deep center of her, was a knowing that seasons change. Winter does not last forever. The seed buried in darkness always, <em>always</em> finds the light — not because the conditions become easy, but because growth is its nature.</p><p>In the fourth year, everything shifted. Not all at once. Gradually — like a sunrise. And Sarah, standing in the warmth of that answered prayer, understood something profound: the waiting had not been wasted. It had been the very soil in which she had grown roots strong enough to hold everything that was coming.</p>` },
+
+  { id:6, cat:'love', title:'The Language of Showing Up', emoji:'❤️', preview:'He didn\'t say "I love you" with words. He said it by being there every time she needed someone to be there.', pts:15, mins:'4 min',
+    content:`<p>He didn't say "I love you" with words. Not because he didn't feel it — but because he was a man who spoke in actions. He said it by being there every time she needed someone to be there.</p><p>When she was sick, he made soup and sat beside her without being asked. When she cried and didn't know why, he didn't offer solutions. He offered presence. When the world dismissed her dreams, he was the one voice that said: <em>"I see you. I believe in this. Keep going."</em></p><div class="quote">"Love is not a feeling that falls upon you. It is a practice you choose, daily, when everything else pulls you away."</div><p>In a culture obsessed with grand gestures — the rose-petal proposals, the viral moments, the cinematic declarations — they had something quieter and more durable. A love built from ten thousand small choices. Coffee made just right. Showing up to the ordinary Tuesday with the same enthusiasm as the exceptional Saturday.</p><p>Years passed. Others marveled at them. "What's your secret?" they'd ask. She would take his hand and say: "He never stopped choosing me."</p><p>And he would say: "Neither did she."</p><p>Love that lasts is not found. It is built. Brick by ordinary brick. Day by ordinary day. Until one day you look up and realise you've built something extraordinary.</p>` },
+
+  { id:7, cat:'resilience', title:'Fire That Doesn\'t Consume', emoji:'🔥', preview:'The fire didn\'t destroy her. It revealed what she was made of — something that could not burn.', pts:30, mins:'9 min',
+    content:`<p>The fire came in 2019. Not literally — though it felt that way. In the span of three months, Nadia lost her job, her savings, and a relationship she thought would last the rest of her life. The world she had carefully constructed for a decade collapsed in a season.</p><p>The first month, she was numb. The second, she was angry. The third, something happened that she would later call her "turning."</p><div class="quote">"You are not your losses. You are what remains after everything that wasn't truly yours has been burned away."</div><p>A woman at her lowest who discovers something in the rubble: herself. Not the version polished by approval or shaped by expectation. The original. The real. The one who had been waiting beneath the constructed identity for years.</p><p>Nadia began to ask the questions she'd been avoiding: What do I actually want? What do I actually believe? What kind of person do I want to be?</p><p>The answers didn't come all at once. They came the way healing comes — quietly, in small moments of clarity between the hard ones. A conversation with a stranger. A sentence in a book. A morning where the air tasted different.</p><p>Three years later, Nadia runs a nonprofit that helps displaced women rebuild their lives. She doesn't describe herself as someone who survived a fire. She describes herself as someone who learned, finally, that she was made of something that doesn't burn.</p>` },
+
+  { id:8, cat:'success', title:'Small Wins, Giant Life', emoji:'🏆', preview:'The secret to enormous achievement is embarrassingly unglamorous: do something small, every single day, without stopping.', pts:25, mins:'6 min',
+    content:`<p>The secret to enormous achievement is embarrassingly unglamorous: do something small, every single day, without stopping.</p><p>Thomas ran twenty minutes a day for a year. Not a marathon. Not a fitness transformation campaign. Just twenty minutes, in whatever shoes he had, around the block near his apartment.</p><p>By month three, his energy had doubled. By month six, he had lost fourteen kilos. By month twelve, he ran his first 10K — not because he trained for it, but because twenty minutes a day had quietly built a body and a mind that could.</p><div class="quote">"Compounding is not just a financial principle. It is the law of all growth. Every small act is interest accruing toward the life you want."</div><p>We are a species captivated by transformation stories with clean before-and-after images. We want the dramatic pivot, the overnight success, the sudden clarity. We are suspicious of the slow.</p><p>But the slow is the most powerful force in the universe. Mountains are carved by rivers over millennia. Diamonds are made by pressure applied for eons. Characters are built by choices made in unremarkable moments nobody photographs.</p><p>Today, choose one small thing. Do it consistently. Don't stop. Watch what builds.</p>` },
+
+  { id:9, cat:'courage', title:'The Voice in the Arena', emoji:'🎤', preview:'She was shaking when she stepped onto the stage. She stepped on anyway — and that\'s the whole story.', pts:35, mins:'7 min',
+    content:`<p>She was shaking when she stepped onto the stage. Her hands, her voice, even her thoughts — trembling. Four hundred people in the audience. Cameras. Lights. A microphone that would broadcast her words to thousands more.</p><p>And she stepped on anyway. That's the whole story, really. The rest is just detail.</p><div class="quote">"The arena belongs to those who enter it, not those who spectate from safety. Vulnerability is the price of significance."</div><p>Clara had been told for years that her voice was "too much" — too loud, too certain, too unwilling to apologize for its own existence. She had spent a decade softening herself for rooms that preferred their women quieter.</p><p>Then came the day she was asked to speak at a conference on female leadership. She almost said no. She rehearsed the refusal six times. Then she accepted. Not because she was ready. Because readiness is a myth people use to justify standing still.</p><p>She spoke for twenty-two minutes. She cried twice and kept going. She laughed at herself and the audience laughed with her. When she sat down, the room was standing.</p><p>Not because her speech was perfect. Because she had shown them that imperfect courage is more powerful than polished silence.</p><p>"Your voice," the organizer said afterward, "was exactly the right amount of everything."</p>` },
+
+  { id:10, cat:'purpose', title:'When the Answer Is the Question', emoji:'🔍', preview:'She spent ten years looking for her purpose. Then she realized: she had been living it all along.', pts:20, mins:'5 min',
+    content:`<p>She spent ten years looking for her purpose. She tried seven careers. Attended four workshops on "finding your why." Read twenty-three books with maps and frameworks and diagrams promising to reveal her destiny.</p><p>Then one afternoon, her niece asked her to explain how clouds formed. And for forty minutes, Priya explained — drawing diagrams on napkins, telling stories, using metaphors, watching the child's eyes widen with wonder. When her niece ran outside to find cumulus clouds, Priya sat in the silence that followed.</p><div class="quote">"Purpose is rarely found. It is recognized — in the moments when you lose track of time because you are so completely yourself."</div><p>She had been a teacher her whole life. In every job, every conversation, every relationship. The common thread wasn't a job title. It was the act of making the complex clear, the scary safe, the unknown approachable.</p><p>She became a teacher. Not because she found her purpose — but because she finally stopped looking for it long enough to see that it had been walking beside her the entire time, quietly doing the work.</p><p>You may not need to find your purpose. You may need to look more carefully at what you're already doing when you forget that anyone is watching.</p>` },
+
+  { id:11, cat:'faith', title:'The Bridge You Build as You Cross', emoji:'🌉', preview:'You will not always see the full path. Sometimes you are called to take the next step, and then trust that a bridge appears beneath your feet.', pts:25, mins:'6 min',
+    content:`<p>You will not always see the full path. Sometimes you are called to take the next step, and then trust that a bridge appears beneath your feet.</p><p>This is not recklessness. This is faith — which is the bravest act available to a human being who has accepted that certainty is not a condition for movement.</p><div class="quote">"The bridge is built beneath your feet, step by step. You cannot see it from the shore. You can only trust the next plank."</div><p>Isaiah left his stable career at thirty-four with no backup plan. People called it irresponsible. He called it obedience to something he couldn't fully articulate — a persistent pull toward work that felt aligned with something larger than himself.</p><p>The first year was hard. The second was harder. But each time he reached the edge of what he could see, something materialized — an opportunity, a person, a resource — that hadn't existed in the plan but was exactly what was needed for the next step.</p><p>He now leads a social enterprise serving thousands of people in East Africa. He can't tell you exactly how he got here. He can tell you what moved him forward at every crossroads: not a map, but a decision. Not certainty, but courage. Not the full bridge, but faith enough for the next plank.</p>` },
+
+  { id:12, cat:'love', title:'The Art of Staying', emoji:'🤝', preview:'Anyone can love in the easy seasons. But love that stays through the difficult ones — that is the rarest and most beautiful thing.', pts:15, mins:'4 min',
+    content:`<p>Anyone can love in the easy seasons. When the laugher comes naturally, when the energy is high, when life cooperates and you both feel like the best versions of yourselves.</p><p>But love that stays through the difficult ones — that is the rarest and most beautiful thing.</p><div class="quote">"The depth of love is not measured in the heights it reaches. It is measured in what it chooses to endure."</div><p>They married young, which the world told them was a mistake. Over thirty-two years, they proved the world technically correct in the worst moments — and profoundly wrong in the aggregate.</p><p>There were hard years. A miscarriage. A business failure. A period where they passed each other like strangers in a shared apartment, the silence between them louder than anything they said. They almost ended it in year nine. Instead, they chose therapy, then honesty, then the slower, harder work of learning to stay differently than they had before.</p><p>The staying changed them. Made them, as one of them said, "people who could actually see each other" — not just the projection or the expectation or the story.</p><p>At their thirty-second anniversary dinner, their daughter asked the secret. The mother paused. "We decided," she said, "that we were more interested in who we could become together than who we might be apart."</p><p>The staying was the love. The love was the staying.</p>` },
+];
+
+const QUOTES = [
+  { text: "The darkest hour is the one right before the dawn breaks open your future.", author: "RISE UP" },
+  { text: "You are not starting over. You are starting from experience.", author: "Ancient Wisdom" },
+  { text: "Discipline is choosing your future self over your present comfort.", author: "RISE UP" },
+  { text: "Your story is not finished. The best chapter has not yet been written.", author: "RISE UP" },
+  { text: "Pressure makes diamonds. Let it make you.", author: "RISE UP" },
+  { text: "Every expert was once a beginner who refused to quit.", author: "Wisdom" },
+  { text: "Do not pray for an easy life. Pray for the strength to endure a difficult one.", author: "Bruce Lee" },
+  { text: "The world makes way for the person who knows where they are going.", author: "RISE UP" },
+  { text: "You did not come this far to only come this far.", author: "RISE UP" },
+  { text: "Your setback is your setup for a comeback that will silence every doubt.", author: "RISE UP" },
+  { text: "Be so good they cannot ignore you.", author: "Steve Martin" },
+  { text: "Fall seven times, stand up eight. That is the entire philosophy.", author: "Japanese Proverb" },
+];
+
+const MOTIV_IMAGES = [
+  { emoji: '🌄', label: 'Dawn of New Beginnings' },
+  { emoji: '⛰️', label: 'Summit Mindset' },
+  { emoji: '🔥', label: 'Burning Passion' },
+  { emoji: '🦁', label: 'Lion\'s Courage' },
+  { emoji: '🌊', label: 'Resilience Like Water' },
+  { emoji: '⚡', label: 'Lightning Energy' },
+  { emoji: '🌟', label: 'Shine Your Light' },
+  { emoji: '🦅', label: 'Rise Above All' },
+  { emoji: '💪', label: 'Unbreakable Will' },
+  { emoji: '🌙', label: 'Midnight Discipline' },
+  { emoji: '🏔️', label: 'Higher Ground' },
+  { emoji: '🌺', label: 'Bloom in Adversity' },
+];
+
+/* ─── STATE ─── */
+let userPoints = parseInt(localStorage.getItem('riseup_xp') || '0');
+let speaking = false;
+let utterance = null;
+let currentStory = null;
+let currentFilter = 'all';
+let trialActive = JSON.parse(localStorage.getItem('riseup_trial') || 'false');
+let trialStart = localStorage.getItem('riseup_trial_start') || null;
+let selectedPlan = { name: '', price: 0 };
+
+/* ─── INIT ─── */
+window.onload = function() {
+  renderRanks();
+  renderStories();
+  renderQuotes();
+  renderMotivImages();
+  updateXP(0);
+  // Hidden admin: triple-click the logo
+  let logoClicks = 0;
+  document.querySelector('.logo').addEventListener('click', function(e) {
+    logoClicks++;
+    if (logoClicks >= 3) {
+      logoClicks = 0;
+      const pwd = prompt('🔐 Admin Access:');
+      if (pwd === 'RISEUP2025') {
+        localStorage.setItem('riseup_sub', JSON.stringify({
+          status: 'active', name: 'Admin', email: 'admin@riseup.com',
+          plan: 'Champion', price: 180, start: Date.now()
+        }));
+        document.getElementById('paywallGate').classList.remove('active');
+        document.getElementById('trialBar').classList.remove('active');
+        document.body.style.overflow = '';
+        showToast('✦ Admin access granted. Welcome, Owner!');
+      } else if (pwd !== null) {
+        showToast('Incorrect password.');
+      }
+    }
+    setTimeout(() => { logoClicks = 0; }, 1500);
+  });
+
+  // Show trial bar if user is on active trial
+  const sub = JSON.parse(localStorage.getItem('riseup_sub') || 'null');
+  if (sub && sub.status === 'trial') {
+    const left = trialDaysLeft();
+    if (left > 0) {
+      document.getElementById('trialDaysLeft').textContent = left;
+      document.getElementById('trialBar').classList.add('active');
+    }
+  }
+};
+
+/* ─── RANKS ─── */
+function getRank() {
+  for (let i = RANKS.length - 1; i >= 0; i--) {
+    if (userPoints >= RANKS[i].min) return RANKS[i];
+  }
+  return RANKS[0];
+}
+
+function renderRanks() {
+  const grid = document.getElementById('ranksGrid');
+  const currentRank = getRank();
+  grid.innerHTML = RANKS.map(r => `
+    <div class="rank-card ${r.name === currentRank.name ? 'active-rank' : ''}">
+      <div class="rank-icon">${r.icon}</div>
+      <div class="rank-name" style="color:${r.color}">${r.name}</div>
+      <div class="rank-pts">${r.min.toLocaleString()}+ XP</div>
+    </div>
+  `).join('');
+}
+
+function updateXP(add) {
+  userPoints += add;
+  localStorage.setItem('riseup_xp', userPoints);
+  const rank = getRank();
+  const rankIdx = RANKS.findIndex(r => r.name === rank.name);
+  const nextRank = RANKS[rankIdx + 1];
+
+  document.getElementById('userPts').textContent = userPoints.toLocaleString();
+  document.getElementById('currentRankIcon').textContent = rank.icon;
+  document.getElementById('currentRankName').textContent = rank.name;
+
+  const pct = nextRank
+    ? Math.min(100, ((userPoints - rank.min) / (nextRank.min - rank.min)) * 100)
+    : 100;
+  document.getElementById('xpBar').style.width = pct + '%';
+  document.getElementById('rankMin').textContent = rank.min.toLocaleString() + ' XP';
+  document.getElementById('rankMax').textContent = (nextRank ? nextRank.min : rank.max).toLocaleString() + ' XP';
+  document.getElementById('rankNext').textContent = nextRank
+    ? `Next: ${nextRank.name} → ${nextRank.min.toLocaleString()} XP`
+    : '👑 MAX RANK ACHIEVED';
+
+  renderRanks();
+}
+
+/* ─── STORIES ─── */
+function renderStories() {
+  const grid = document.getElementById('storiesGrid');
+  const filtered = currentFilter === 'all' ? STORIES : STORIES.filter(s => s.cat === currentFilter);
+  grid.innerHTML = filtered.map(s => `
+    <div class="story-card" onclick="openReader(${s.id})">
+      <div class="story-img">
+        <span class="story-emoji">${s.emoji}</span>
+      </div>
+      <div class="story-body">
+        <div class="story-cat">${s.cat}</div>
+        <div class="story-title">${s.title}</div>
+        <div class="story-preview">${s.preview}</div>
+        <div class="story-meta">
+          <span class="story-points">+${s.pts} XP</span>
+          <span class="story-read">📖 ${s.mins} read</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterStories(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.story-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderStories();
+}
+
+/* ─── STORY READER ─── */
+function openReader(id) {
+  if (!isSubscribed()) { openPaywall(); return; }
+  const story = STORIES.find(s => s.id === id);
+  if (!story) return;
+  currentStory = story;
+  document.getElementById('rCat').textContent = story.cat.toUpperCase();
+  document.getElementById('rTitle').textContent = story.title;
+  document.getElementById('rMeta').textContent = `📖 ${story.mins} read  •  +${story.pts} XP upon completion`;
+  document.getElementById('rContent').innerHTML = story.content;
+  document.getElementById('pointsAward').style.display = 'none';
+  document.getElementById('voiceIcon').textContent = '▶';
+  document.getElementById('voiceLabel').textContent = 'Listen Now';
+  speaking = false;
+  document.getElementById('readerModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  // Award XP after 10 seconds (simulating reading)
+  setTimeout(() => {
+    updateXP(story.pts);
+    document.getElementById('earnedPts').textContent = story.pts;
+    document.getElementById('pointsAward').style.display = 'block';
+    showToast(`+${story.pts} XP earned! Keep rising! ✦`);
+  }, 10000);
+}
+
+function closeReader() {
+  if (speaking) {
+    window.speechSynthesis.cancel();
+    speaking = false;
+  }
+  document.getElementById('readerModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+/* ─── VOICE ─── */
+function toggleVoice() {
+  if (!('speechSynthesis' in window)) {
+    showToast('Voice narration not supported in this browser.');
+    return;
+  }
+  if (speaking) {
+    window.speechSynthesis.cancel();
+    speaking = false;
+    document.getElementById('voiceIcon').textContent = '▶';
+    document.getElementById('voiceLabel').textContent = 'Listen Now';
+  } else {
+    const text = document.getElementById('rContent').innerText;
+    utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = parseFloat(document.getElementById('speedSelect').value);
+    utterance.pitch = 1.05;
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v => v.name.includes('Google') && v.lang.startsWith('en')) || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    if (preferred) utterance.voice = preferred;
+    utterance.onend = () => {
+      speaking = false;
+      document.getElementById('voiceIcon').textContent = '▶';
+      document.getElementById('voiceLabel').textContent = 'Listen Now';
+    };
+    window.speechSynthesis.speak(utterance);
+    speaking = true;
+    document.getElementById('voiceIcon').textContent = '⏸';
+    document.getElementById('voiceLabel').textContent = 'Pause';
+  }
+}
+
+function changeSpeed(val) {
+  if (speaking && utterance) {
+    window.speechSynthesis.cancel();
+    utterance.rate = parseFloat(val);
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+/* ─── QUOTES ─── */
+function renderQuotes() {
+  document.getElementById('quotesGrid').innerHTML = QUOTES.map(q => `
+    <div class="quote-card">
+      <div class="quote-text">${q.text}</div>
+      <div class="quote-author">— ${q.author}</div>
+    </div>
+  `).join('');
+}
+
+/* ─── MOTIV IMAGES ─── */
+function renderMotivImages() {
+  document.getElementById('motivImgs').innerHTML = MOTIV_IMAGES.map(m => `
+    <div class="motiv-img-card">
+      ${m.emoji}
+      <div class="motiv-img-overlay"><span>${m.label}</span></div>
+    </div>
+  `).join('');
+}
+
+/* ─── PAYWALL & SUBSCRIPTION ─── */
+// ⚙️ OWNER CONFIG — Replace with your real Flutterwave PUBLIC key from dashboard.flutterwave.com
+const FLW_PUBLIC_KEY = 'FLWPUBK_TEST-XXXXXXXXXXXXXXXXXXXX-X'; // <-- paste your key here
+
+let pwSelectedPlan = { name: 'Warrior', price: 90 };
+
+function selectPWPlan(name, price, el) {
+  pwSelectedPlan = { name, price };
+  document.querySelectorAll('.pw-plan').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function isSubscribed() {
+  const sub = JSON.parse(localStorage.getItem('riseup_sub') || 'null');
+  if (!sub) return false;
+  if (sub.status === 'active') return true;
+  // check trial
+  if (sub.status === 'trial') {
+    const days = Math.floor((Date.now() - sub.start) / 86400000);
+    return days < 5;
+  }
+  return false;
+}
+
+function trialDaysLeft() {
+  const sub = JSON.parse(localStorage.getItem('riseup_sub') || 'null');
+  if (!sub || sub.status !== 'trial') return 0;
+  return Math.max(0, 5 - Math.floor((Date.now() - sub.start) / 86400000));
+}
+
+function openPaywall() {
+  document.getElementById('paywallGate').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function checkAccess() {
+  if (isSubscribed()) {
+    document.getElementById('paywallGate').classList.remove('active');
+    document.body.style.overflow = '';
+    const sub = JSON.parse(localStorage.getItem('riseup_sub') || 'null');
+    if (sub && sub.status === 'trial') {
+      const left = trialDaysLeft();
+      if (left > 0) {
+        document.getElementById('trialDaysLeft').textContent = left;
+        document.getElementById('trialBar').classList.add('active');
+      }
+    }
+  } else {
+    openPaywall();
+  }
+}
+
+function startCheckout() {
+  const name = document.getElementById('pwName').value.trim();
+  const email = document.getElementById('pwEmail').value.trim();
+  const phone = document.getElementById('pwPhone').value.trim();
+  if (!name || !email) { showToast('Please enter your name and email.'); return; }
+
+  // If Flutterwave key not yet configured, start trial directly
+  if (FLW_PUBLIC_KEY.includes('XXXX')) {
+    activateTrial(name, email, pwSelectedPlan.name, pwSelectedPlan.price);
+    return;
+  }
+
+  FlutterwaveCheckout({
+    public_key: FLW_PUBLIC_KEY,
+    tx_ref: 'RISEUP-' + Date.now(),
+    amount: pwSelectedPlan.price,
+    currency: 'USD',
+    payment_options: 'card,mobilemoney,ussd',
+    customer: { email, phone_number: phone || '', name },
+    customizations: {
+      title: 'RISE UP — ' + pwSelectedPlan.name + ' Plan',
+      description: '5-day free trial then $' + pwSelectedPlan.price + '/month',
+      logo: '',
+    },
+    callback: function(data) {
+      if (data.status === 'successful' || data.status === 'completed') {
+        activateTrial(name, email, pwSelectedPlan.name, pwSelectedPlan.price);
+      } else {
+        showToast('Payment was not completed. Please try again.');
+      }
+    },
+    onclose: function() {},
+  });
+}
+
+function activateTrial(name, email, plan, price) {
+  const sub = { status: 'trial', name, email, plan, price, start: Date.now() };
+  localStorage.setItem('riseup_sub', JSON.stringify(sub));
+  document.getElementById('paywallGate').classList.remove('active');
+  document.body.style.overflow = '';
+  document.getElementById('trialDaysLeft').textContent = 5;
+  document.getElementById('trialBar').classList.add('active');
+  updateXP(50);
+  showToast(`✦ Welcome, ${name}! Your 5-day free trial is live. Rise up! 🌟`);
+}
+
+function restoreAccess() {
+  const email = prompt('Enter the email you signed up with:');
+  if (!email) return;
+  const sub = JSON.parse(localStorage.getItem('riseup_sub') || 'null');
+  if (sub && sub.email === email.trim()) {
+    if (isSubscribed()) {
+      document.getElementById('paywallGate').classList.remove('active');
+      document.body.style.overflow = '';
+      showToast('Welcome back, ' + sub.name + '! ✦');
+    } else {
+      showToast('Your trial has ended. Please subscribe to continue.');
+    }
+  } else {
+    showToast('Email not found. Please subscribe to get access.');
+  }
+}
+
+/* ─── PAYMENT MODAL (Pricing section buttons) ─── */
+function openPayment(name, price) {
+  pwSelectedPlan = { name, price };
+  document.querySelectorAll('.pw-plan').forEach(p => p.classList.remove('selected'));
+  const map = { Seeker:'pw-seeker', Warrior:'pw-warrior', Champion:'pw-champion' };
+  if (map[name]) document.getElementById(map[name]).classList.add('selected');
+  openPaywall();
+}
+function closePayment() {
+  document.getElementById('paywallGate').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function formatCard(el) {
+  let v = el.value.replace(/\D/g, '').substring(0, 16);
+  el.value = v.replace(/(.{4})/g, '$1 ').trim();
+}
+
+function processPayment() { startCheckout(); }
+
+
+/* ─── CHATBOT ─── */
+const AI_RESPONSES = {
+  default: [
+    "Every question you ask is a sign you're growing. Keep pushing forward — your curiosity is part of your rise.",
+    "That's a powerful question. The answer lies within consistent action. What small step can you take today?",
+    "Rise Up is about transformation through story. The more you read, the more you grow — in rank, in wisdom, in life.",
+    "The stories in our library are designed to mirror your journey. Have you tried the Resilience category yet?",
+    "Remember: every champion was once a beginner who refused to give up. You're already ahead of the person you were yesterday.",
+    "Your rank grows with every story you complete. Each word you read is XP added to your soul. Keep going!",
+    "The AI voice feature reads any story to you — perfect for your commute, workout, or quiet morning ritual.",
+    "Faith, resilience, purpose, courage — these aren't just categories. They're the chapters of a great life. Which resonates most with you right now?",
+  ],
+  greeting: ["Hello! Welcome to RISE UP. I'm your AI guide on this journey of elevation. How can I fuel your growth today?",
+    "Greetings, Champion! The journey begins with a single story. What brings you here today?"],
+  rank: ["Your rank rises with every story you complete. Start at Iron, ascend to Challenger. Each story gives you XP — some more than others depending on depth and length.",
+    "The rank system has 7 divisions: Iron → Bronze → Silver → Gold → Platinum → Diamond → Challenger. Read more, earn more XP, rise higher!"],
+  price: ["We have three packages: Seeker at $45/month, Warrior at $90/month (most popular), and Champion at $180/month. All include a 5-day FREE trial — no credit card risk!",
+    "Every package starts with a 5-day free trial! The Warrior plan at $90 is our most popular — double XP, weekly new stories, and advanced AI features."],
+  trial: ["Yes! Every package includes a full 5-day free trial with complete access to all features — stories, AI voice, chatbot, and the rank system. Cancel anytime before day 5.",
+    "Your 5-day free trial gives you unlimited access to everything. Start reading, earn XP, and discover your rank before paying a single cent!"],
+  voice: ["The AI Voice feature reads every story aloud! Just open any story and tap 'Listen Now.' You can adjust speed from Slow to Very Fast. Perfect for commuting or relaxing.",
+    "Our AI Voice narration is available in every story. Open a story, click 'Listen Now,' and let the words wash over you. You can control the speed too!"],
+};
+
+function getChatResponse(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('hello') || m.includes('hi') || m.includes('hey')) return pick(AI_RESPONSES.greeting);
+  if (m.includes('rank') || m.includes('xp') || m.includes('point') || m.includes('division')) return pick(AI_RESPONSES.rank);
+  if (m.includes('price') || m.includes('cost') || m.includes('package') || m.includes('plan') || m.includes('dollar')) return pick(AI_RESPONSES.price);
+  if (m.includes('trial') || m.includes('free')) return pick(AI_RESPONSES.trial);
+  if (m.includes('voice') || m.includes('audio') || m.includes('listen') || m.includes('read aloud')) return pick(AI_RESPONSES.voice);
+  return pick(AI_RESPONSES.default);
+}
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  
+  const msgs = document.getElementById('chatMessages');
+  msgs.innerHTML += `<div class="msg msg-user"><div class="msg-name">YOU</div>${msg}</div>`;
+
+  const typing = document.createElement('div');
+  typing.className = 'msg msg-ai';
+  typing.id = 'typing';
+  typing.innerHTML = '<div class="msg-name">RISE GUIDE</div><div class="typing-indicator"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  // Call Anthropic API
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: "You are RISE Guide, an empowering AI companion for the RISE UP platform — a motivational storytelling website with hundreds of original stories, a rank system (Iron → Bronze → Silver → Gold → Platinum → Diamond → Challenger), AI voice narration, and three packages ($45, $90, $180/month, all with 5-day free trials). Respond with warmth, wisdom, and genuine encouragement. Keep answers concise (2-4 sentences), powerful, and directly helpful. Use occasional golden metaphors. Never use markdown. Speak like a wise mentor who truly believes in the user's potential.",
+        messages: [{ role: "user", content: msg }]
+      })
+    });
+    const data = await response.json();
+    const reply = data.content?.[0]?.text || getChatResponse(msg);
+    document.getElementById('typing').remove();
+    msgs.innerHTML += `<div class="msg msg-ai"><div class="msg-name">RISE GUIDE</div>${reply}</div>`;
+  } catch {
+    document.getElementById('typing').remove();
+    msgs.innerHTML += `<div class="msg msg-ai"><div class="msg-name">RISE GUIDE</div>${getChatResponse(msg)}</div>`;
+  }
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+/* ─── TOAST ─── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+/* ─── SMOOTH SCROLL ─── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
